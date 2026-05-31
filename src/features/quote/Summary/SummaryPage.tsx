@@ -16,7 +16,7 @@ export function SummaryPage() {
   const { plan, finalPrice } = state.selectedPlan;
 
   return (
-    <section className="mx-auto flex w-full max-w-[1360px] flex-col gap-8 px-6 py-10 sm:px-12 lg:px-[216px] lg:py-16">
+    <section className="mx-auto flex w-full max-w-[1360px] flex-col gap-8 px-6 py-10 sm:px-12 lg:px-12 lg:py-16 2xl:px-[216px]">
       <BackButton onClick={() => navigate('/planes')} className="hidden lg:inline-flex" />
 
       <h1 className="font-display text-n700 text-[28px] leading-9 font-bold tracking-[-0.4px] sm:text-[40px] sm:leading-[48px] sm:tracking-[-0.6px]">

@@ -44,7 +44,7 @@ export function PlansPage() {
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-[1360px] flex-col gap-12 px-6 py-10 sm:px-12 lg:px-[216px] lg:py-16">
+    <section className="mx-auto flex w-full max-w-[1360px] flex-col gap-12 px-6 py-10 sm:px-12 lg:px-12 lg:py-16 2xl:px-[216px]">
       <BackButton onClick={() => navigate('/')} />
 
       <TargetSelector
