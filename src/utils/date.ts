@@ -8,10 +8,11 @@ export function calculateAge(birthDayDDMMYYYY: string, reference: Date = new Dat
   if (!match) {
     throw new Error(`Invalid birthDay format: "${birthDayDDMMYYYY}". Expected DD-MM-YYYY.`);
   }
-  const [, ddStr, mmStr, yyyyStr] = match as unknown as [string, string, string, string];
-  const day = Number(ddStr);
-  const month = Number(mmStr);
-  const year = Number(yyyyStr);
+  // Con `noUncheckedIndexedAccess` cada match[i] es `string | undefined`.
+  // Number(undefined) === NaN y el chequeo de fecha real más abajo lo atrapa.
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
 
   const birth = new Date(year, month - 1, day);
   // Defensa: si Date "normalizó" valores fuera de rango (ej. 31-02-1990 -> 03-03-1990).

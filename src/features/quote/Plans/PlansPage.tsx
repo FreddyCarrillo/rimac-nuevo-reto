@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { BackButton } from '@/components/BackButton';
 import { useQuote } from '@/hooks/useQuote';
@@ -11,6 +11,15 @@ import { PlansGrid } from './PlansGrid';
 export function PlansPage() {
   const navigate = useNavigate();
   const { state, actions } = useQuote();
+
+  // Cada vez que entras a /planes, limpiamos target y selectedPlan.
+  // Esto evita que una selección previa (persistida en localStorage) quede
+  // pre-seleccionada al volver a la vista, ya sea por refresh, navegación
+  // directa por URL o BackButton desde /resumen.
+  useEffect(() => {
+    actions.clearTarget();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const userAge = useMemo(() => {
     if (!state.user) return null;

@@ -68,31 +68,31 @@ export function HomePage() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-[1360px] px-6 pt-6 pb-16 sm:px-12 lg:px-[120px] lg:pt-8 lg:pb-20">
+    <section className="mx-auto w-full max-w-[1360px] px-6 pb-16 sm:px-12 sm:pt-12 lg:px-[120px] lg:pt-8 lg:pb-20">
       <div className="grid items-start gap-10 lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-[128px]">
         {/* Hero image: layout cambia entre mobile (al costado del headline) y desktop (columna izq.) */}
         <div className="hidden lg:block">
           <HeroIllustration variant="desktop" />
         </div>
 
-        <div className="flex flex-col gap-6">
-          <div className="flex items-start gap-3 lg:items-end lg:gap-6">
-            <div className="flex flex-1 flex-col items-start gap-4">
+        <div className="flex flex-col gap-6 lg:max-w-[352px]">
+          <div className="flex h-40 gap-3 lg:h-auto lg:items-end lg:gap-6">
+            <div className="flex flex-1 flex-col items-start justify-center gap-4">
               <span className="bg-tag-promo inline-flex items-center rounded-[4px] px-2 py-[2px] font-sans text-[12px] leading-4 font-bold tracking-[0.4px] text-ink lg:text-[14px]">
                 Seguro Salud Flexible
               </span>
-              <h1 className="font-sans text-ink text-[28px] leading-9 font-bold lg:text-[52px] lg:leading-[60px]">
+              <h1 className="font-sans text-ink text-[28px] leading-9 font-bold lg:text-[32px] lg:leading-10">
                 Creado para ti y tu familia
               </h1>
             </div>
-            <div className="block w-[150px] shrink-0 lg:hidden">
+            <div className="block h-40 w-[136px] shrink-0 lg:hidden">
               <HeroIllustration variant="mobile" />
             </div>
           </div>
 
           <hr className="border-0 border-t border-n300 lg:hidden" />
 
-          <p className="font-sans text-[14px] leading-5 font-semibold tracking-[0.2px] text-ink lg:text-[14px]">
+          <p className="font-sans text-[14px] leading-5 font-semibold tracking-[0.2px] text-ink pr-[15px] lg:pr-0">
             Tú eliges cuánto pagar. Ingresa tus datos, cotiza y recibe nuestra asesoría, 100% online.
           </p>
 
@@ -143,11 +143,7 @@ export function HomePage() {
                   setForm((p) => ({ ...p, acceptedPrivacy: e.target.checked }));
                   onBlur('acceptedPrivacy');
                 }}
-                label={
-                  <>
-                    Acepto la <strong className="font-semibold underline">Política de Privacidad</strong>
-                  </>
-                }
+                label="Acepto la Política de Privacidad"
                 error={showError('acceptedPrivacy')}
               />
               <Checkbox
@@ -156,17 +152,10 @@ export function HomePage() {
                   setForm((p) => ({ ...p, acceptedCommercial: e.target.checked }));
                   onBlur('acceptedCommercial');
                 }}
-                label={
-                  <>
-                    Acepto la{' '}
-                    <strong className="font-semibold underline">
-                      Política Comunicaciones Comerciales
-                    </strong>
-                  </>
-                }
+                label="Acepto la Política Comunicaciones Comerciales"
                 error={showError('acceptedCommercial')}
               />
-              <p className="text-[12px] leading-5 font-semibold tracking-[0.1px] text-ink underline">
+              <p className="mb-5 text-[12px] leading-5 font-semibold tracking-[0.1px] text-ink underline lg:mb-2">
                 Aplican Términos y Condiciones.
               </p>
             </div>

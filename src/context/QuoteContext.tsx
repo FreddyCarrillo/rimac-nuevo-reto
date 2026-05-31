@@ -17,6 +17,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
         setForm: (form) => dispatch({ type: 'SET_FORM', form }),
         setUser: (user) => dispatch({ type: 'SET_USER', user }),
         setTarget: (target) => dispatch({ type: 'SET_TARGET', target }),
+        clearTarget: () => dispatch({ type: 'CLEAR_TARGET' }),
         selectPlan: (plan) => dispatch({ type: 'SELECT_PLAN', plan }),
         reset: () => {
           clearQuote();

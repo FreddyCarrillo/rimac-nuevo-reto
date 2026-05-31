@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { applyDiscount, OTHER_DISCOUNT_PERCENT } from '@/utils/discount';
 import type { ApiPlan, QuoteTarget } from '@/types/quote';
 import { getPlanIcon } from './planIcons';
+import { formatPlanDescription, getDescriptionIcon } from './planDescriptionFormat';
 
 interface PlanCardProps {
   plan: ApiPlan;
@@ -25,7 +26,9 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
     <Card
       shadow="md"
       className={cn(
-        'flex h-full w-[288px] shrink-0 flex-col gap-6 px-8 pb-12',
+        // Altura fija como en el Figma para que las 3 tarjetas queden alineadas
+        // sin importar la longitud de los bullets.
+        'flex h-[687px] w-[288px] shrink-0 flex-col gap-6 px-8 pb-12',
         recommended ? 'pt-10' : 'pt-[68px]',
       )}
     >
@@ -46,7 +49,7 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
               </span>
               {hasDiscount && (
                 <span
-                  className="font-sans text-n600 text-[14px] leading-5 line-through"
+                  className="font-display text-n600 text-[14px] leading-5 line-through"
                   aria-label={`Precio original ${plan.price} dólares al mes`}
                 >
                   ${plan.price} antes
@@ -65,10 +68,19 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
 
       <hr className="border-0 border-t border-n400" />
 
-      <ul className="flex flex-1 flex-col gap-6 font-sans text-[16px] leading-7 text-n700">
+      <ul className="flex flex-1 flex-col gap-6 font-display text-[16px] leading-7 text-n700">
         {plan.description.map((line, idx) => (
-          <li key={idx} className="ml-5 list-disc">
-            {line}
+          <li key={idx} className="flex items-start gap-3 lg:gap-2">
+            {/* Mobile: icono ilustrativo */}
+            <span aria-hidden className="mt-1 shrink-0 text-n700 lg:hidden">
+              {getDescriptionIcon(line)}
+            </span>
+            {/* Desktop: punto pequeño (mantiene look de list-disc original) */}
+            <span
+              aria-hidden
+              className="mt-[10px] hidden h-1.5 w-1.5 shrink-0 rounded-full bg-n700 lg:block"
+            />
+            <span className="flex-1">{formatPlanDescription(line)}</span>
           </li>
         ))}
       </ul>

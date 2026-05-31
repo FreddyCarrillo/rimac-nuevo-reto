@@ -1,10 +1,22 @@
+import { lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router';
 import { LandingLayout } from '@/routes/LandingLayout';
 import { WizardLayout } from '@/routes/WizardLayout';
 import { RequireQuoteStart } from '@/routes/RequireQuoteStart';
-import { HomePage } from '@/features/quote/Home/HomePage';
-import { PlansPage } from '@/features/quote/Plans/PlansPage';
-import { SummaryPage } from '@/features/quote/Summary/SummaryPage';
+
+// Code-splitting por ruta: cada paso del wizard llega como chunk independiente.
+// Esto baja el tiempo de carga inicial del Home (no descarga PlansPage ni SummaryPage
+// hasta que el usuario navega). El <Suspense> vive dentro de cada layout para que
+// el header/footer no parpadeen mientras llega el chunk.
+const HomePage = lazy(() =>
+  import('@/features/quote/Home/HomePage').then((m) => ({ default: m.HomePage })),
+);
+const PlansPage = lazy(() =>
+  import('@/features/quote/Plans/PlansPage').then((m) => ({ default: m.PlansPage })),
+);
+const SummaryPage = lazy(() =>
+  import('@/features/quote/Summary/SummaryPage').then((m) => ({ default: m.SummaryPage })),
+);
 
 export function App() {
   return (

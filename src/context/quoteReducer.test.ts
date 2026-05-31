@@ -76,9 +76,4 @@ describe('quoteReducer', () => {
     state = quoteReducer(state, { type: 'SET_USER', user: USER });
     expect(quoteReducer(state, { type: 'RESET' })).toEqual(INITIAL_QUOTE);
   });
-
-  it('HYDRATE reemplaza completo el estado', () => {
-    const hydrated: Quote = { form: FORM, user: USER, target: 'self', selectedPlan: null };
-    expect(quoteReducer(INITIAL_QUOTE, { type: 'HYDRATE', state: hydrated })).toEqual(hydrated);
-  });
 });

@@ -16,9 +16,12 @@ export function Checkbox({ label, error, id, className, checked, ref, ...props }
     <div className="flex w-full flex-col gap-1">
       <label
         htmlFor={inputId}
-        className={cn('inline-flex cursor-pointer items-start gap-3', className)}
+        className={cn(
+          'grid w-full cursor-pointer grid-cols-[20px_1fr] items-start gap-3',
+          className,
+        )}
       >
-        <span className="relative inline-flex h-5 w-5 shrink-0 items-center justify-center">
+        <span className="relative inline-flex h-5 w-5 items-center justify-center">
           <input
             id={inputId}
             ref={ref}
@@ -39,7 +42,7 @@ export function Checkbox({ label, error, id, className, checked, ref, ...props }
             <CheckIcon width={14} height={14} />
           </span>
         </span>
-        <span className="font-sans text-[12px] leading-5 tracking-[0.1px] text-ink-soft">
+        <span className="min-w-0 font-sans text-[12px] leading-5 tracking-[0.1px] break-words text-ink-soft">
           {label}
         </span>
       </label>

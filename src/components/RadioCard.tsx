@@ -28,7 +28,7 @@ export function RadioCard({
   return (
     <label
       className={cn(
-        'relative flex cursor-pointer flex-col rounded-card bg-white px-6 pt-4 pb-10',
+        'relative flex cursor-pointer flex-col rounded-card bg-white px-6 pt-4 pb-10 text-left',
         'transition-shadow',
         checked
           ? 'border-[3px] border-ink shadow-none'
@@ -70,7 +70,7 @@ export function RadioCard({
         <span className="font-display text-n700 text-[20px] leading-7 font-black tracking-[-0.2px]">
           {title}
         </span>
-        <span className="font-sans text-n700 text-[12px] leading-5 tracking-[0.2px]">
+        <span className="font-display text-n700 text-[12px] leading-5 tracking-[0.2px]">
           {description}
         </span>
       </div>

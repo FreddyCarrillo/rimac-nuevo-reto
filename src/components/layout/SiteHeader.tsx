@@ -1,13 +1,12 @@
 import { Link } from 'react-router';
 import { PhoneIcon } from '@/components/icons/Icon';
-import { RimacLogo } from '@/components/icons/RimacLogo';
 
 export function SiteHeader() {
   return (
-    <header className="w-full border-b border-n200 bg-white">
+    <header className="w-full">
       <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between px-6 py-3 sm:px-12 lg:px-[120px]">
         <Link to="/" aria-label="Ir al inicio" className="inline-flex items-center">
-          <RimacLogo />
+          <img src="/Logo.png" alt="Rimac" width={73} height={36} className="h-9 w-auto" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
           <p className="hidden text-right font-sans text-[12px] leading-4 font-semibold tracking-[0.2px] text-ink sm:block">

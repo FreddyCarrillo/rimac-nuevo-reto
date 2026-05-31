@@ -5,6 +5,8 @@ export interface QuoteActions {
   setForm: (form: QuoteForm) => void;
   setUser: (user: ApiUser) => void;
   setTarget: (target: QuoteTarget) => void;
+  /** Limpia target y plan seleccionado (vuelve al estado pre-paso 1). */
+  clearTarget: () => void;
   selectPlan: (plan: ApiPlan) => void;
   reset: () => void;
 }

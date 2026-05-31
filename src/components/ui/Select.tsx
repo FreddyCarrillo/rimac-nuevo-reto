@@ -20,7 +20,6 @@ export function Select({
   error,
   id,
   className,
-  required,
   ref,
   ...props
 }: SelectProps) {
@@ -35,7 +34,6 @@ export function Select({
           className="font-sans text-[14px] leading-4 font-semibold tracking-[0.2px] text-ink"
         >
           {label}
-          {required && <span className="ml-0.5 text-rimac-red">*</span>}
         </label>
       )}
       <div className="relative">

@@ -51,7 +51,6 @@ export function DocumentField({
           className="font-sans text-[14px] leading-4 font-semibold tracking-[0.2px] text-ink"
         >
           {label}
-          {required && <span className="ml-0.5 text-rimac-red">*</span>}
         </label>
       )}
       <div className={cn('flex w-full overflow-hidden rounded-md border', borderColor)}>
@@ -83,6 +82,7 @@ export function DocumentField({
           onChange={(e) => onNumberChange(e.target.value)}
           placeholder={placeholder}
           maxLength={maxLength}
+          required={required}
           aria-invalid={error ? 'true' : undefined}
           className="w-full flex-1 bg-white px-3 py-[10px] font-sans text-[16px] leading-7 text-ink outline-none placeholder:text-n500"
         />

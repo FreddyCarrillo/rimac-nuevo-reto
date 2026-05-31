@@ -17,7 +17,7 @@ const base = {
 
 export function PhoneIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden {...base} {...props}>
+    <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden {...props}>
       <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 7a2 2 0 0 1 2-3Z" />
     </svg>
   );
@@ -25,7 +25,7 @@ export function PhoneIcon(props: IconProps) {
 
 export function ChevronDownIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden {...base} {...props}>
+    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden {...base} strokeWidth={2.5} {...props}>
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
@@ -35,6 +35,14 @@ export function ChevronLeftIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden {...base} {...props}>
       <path d="m15 6-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden {...base} {...props}>
+      <path d="m9 6 6 6-6 6" />
     </svg>
   );
 }
@@ -49,52 +57,63 @@ export function CheckIcon(props: IconProps) {
 
 export function FamilyIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden {...base} {...props}>
-      <circle cx="9" cy="8" r="3" />
-      <circle cx="17" cy="9" r="2.2" />
-      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-      <path d="M14 20c0-2.5 1.6-4.5 4-4.5s4 2 4 4.5" />
+    <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor" aria-hidden {...props}>
+      <circle cx="9" cy="7" r="3.5" />
+      <path d="M2 21c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5z" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M13 21c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5z" />
     </svg>
   );
 }
 
-export function ProtectionIcon(props: IconProps) {
+// — Iconos pequeños para los bullets del PlanCard mobile —
+
+export function DoctorIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 48 48" width={48} height={48} aria-hidden {...base} strokeWidth={2} {...props}>
-      <path d="M24 6 8 12v10c0 9 6.6 15.5 16 20 9.4-4.5 16-11 16-20V12L24 6Z" />
-      <circle cx="24" cy="22" r="3" fill="#ff1c44" stroke="none" />
-      <path d="M24 25v6" stroke="#ff1c44" strokeWidth={3} />
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...props}>
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M5 21c0-3.5 3-6.5 7-6.5s7 3 7 6.5z" />
     </svg>
   );
 }
 
-export function AddUserIcon(props: IconProps) {
+export function LaptopIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 48 48" width={48} height={48} aria-hidden {...base} strokeWidth={2} {...props}>
-      <circle cx="20" cy="18" r="7" />
-      <path d="M6 40c0-7 6-12 14-12 3 0 5.7.8 8 2.2" />
-      <circle cx="36" cy="36" r="7" fill="#ff1c44" stroke="none" />
-      <path d="M33 36h6M36 33v6" stroke="#fff" strokeWidth={2.4} />
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...props}>
+      <path d="M5 4.5h14a1.2 1.2 0 0 1 1.2 1.2v9.6a1.2 1.2 0 0 1-1.2 1.2H5a1.2 1.2 0 0 1-1.2-1.2V5.7A1.2 1.2 0 0 1 5 4.5zM2.5 17.5h19l-.8 1.6a1 1 0 0 1-.9.6H4.2a1 1 0 0 1-.9-.6z" />
     </svg>
   );
 }
 
-export function HomeIcon(props: IconProps) {
+export function HospitalBuildingIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 56 56" width={56} height={56} aria-hidden {...base} strokeWidth={2.5} {...props}>
-      <path d="M8 26 28 8l20 18v22a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V26Z" />
-      <circle cx="42" cy="44" r="5" fill="#ff1c44" stroke="none" />
-      <path d="M42 41v6M39 44h6" stroke="#fff" strokeWidth={2} />
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...props}>
+      <path d="M4 6.5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1V21H4z" />
+      <path d="M11 9h2v3h3v2h-3v3h-2v-3H8v-2h3z" fill="#fff" />
     </svg>
   );
 }
 
-export function HospitalIcon(props: IconProps) {
+export function PillIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 56 56" width={56} height={56} aria-hidden {...base} strokeWidth={2.5} {...props}>
-      <rect x="8" y="14" width="40" height="36" rx="2" />
-      <path d="M28 22v12M22 28h12" stroke="#ff1c44" strokeWidth={3} />
-      <path d="M16 50V40M40 50V40" />
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...props}>
+      <path d="M10.4 2.6a4.8 4.8 0 0 1 6.8 6.8L11 15.6a4.8 4.8 0 0 1-6.8-6.8zM8.2 11.2l5.6-5.6-2.4-2.4a3.7 3.7 0 0 0-5.2 5.2z" />
+    </svg>
+  );
+}
+
+export function ShieldCheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...props}>
+      <path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z" />
+      <path
+        d="m8.5 12 2.5 2.5L15.5 9.5"
+        stroke="#fff"
+        strokeWidth={2}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

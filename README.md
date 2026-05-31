@@ -161,12 +161,12 @@ src/
 pnpm test
 ```
 
-32 tests cubriendo:
+31 tests cubriendo:
 
 - **`calculateAge`** — cumpleaños antes/después/exacto, año bisiesto, formatos inválidos, fechas imposibles (`31-02-1990`), fechas futuras.
 - **`applyDiscount`** — `self` sin descuento, `other` con 5% (casos del Figma), redondeo a 2 decimales.
 - **`validateQuoteForm`** — DNI/CE longitud por tipo, celular peruano (9 dígitos comenzando en 9), checkboxes obligatorios.
-- **`quoteReducer`** — todas las transiciones, invariante de recomputar `finalPrice` al cambiar `target`, `RESET`, `HYDRATE`, memoización en SET_TARGET idéntico.
+- **`quoteReducer`** — todas las transiciones, invariante de recomputar `finalPrice` al cambiar `target`, `RESET`, memoización en SET_TARGET idéntico.
 - **`<PlanCard />`** (test de componente) — render del nombre/bullets/precio, precio tachado + descuento cuando `target=other`, badge "Plan recomendado", click → `onSelect(plan)`.
 
 ---
@@ -177,7 +177,7 @@ pnpm test
 2. **Cálculo de edad** a partir de `birthDay` en formato `DD-MM-YYYY` que devuelve `user.json`.
 3. **Filtro de planes**: solo se muestran los planes para los que `userAge ≤ plan.age` (la `age` del plan es la **edad máxima permitida**).
 4. **Descuento del 5%** cuando el target es "Para alguien más" — confirmado leyendo los precios del Figma (`$39 → $37.05`, `$99 → $94.05`, `$49 → $46.55`).
-5. **Persistencia**: form + user + target + selectedPlan se guardan en `localStorage` (`rimac:quote:v1`) y se rehidratan en el `useReducer` con un lazy initializer.
+5. **Persistencia**: form + user + target + selectedPlan se guardan en `localStorage` (`rimac:quote:v1`) y se rehidratan en el `useReducer` con un lazy initializer. La rehidratación pasa por `isQuote()` (type guard de schema) — si el JSON está corrupto o manipulado, se ignora y se vuelve al estado inicial.
 6. **Guards de ruta**: el wizard exige form + user; el resumen además exige plan seleccionado. Sin esos requisitos, redirige.
 7. **Invariante del reducer**: cambiar de target ("Para mí" → "Para alguien más") **recomputa automáticamente el `finalPrice`** del plan ya seleccionado para evitar desincronía precio↔target.
 
@@ -185,25 +185,14 @@ pnpm test
 
 ## Deploy
 
-### Vercel
-
-`vercel.json` ya define `buildCommand`, `outputDirectory`, framework Vite y los rewrites de SPA. Solo necesitas conectar el repo y desplegar — Vercel detecta el `packageManager` y usa pnpm automáticamente.
+`vercel.json` ya define `buildCommand`, `outputDirectory`, framework Vite y los rewrites de SPA (sin ellos un F5 en `/planes` daría 404). Conectar el repo en vercel.com y desplegar — detecta el `packageManager` del `package.json` y usa pnpm automáticamente.
 
 ```bash
-# si tienes Vercel CLI
+# alternativamente con Vercel CLI
 vercel --prod
 ```
 
-### Netlify
-
-`netlify.toml` define build, publish, redirects de SPA y `NODE_VERSION=22`.
-
-```bash
-# si tienes Netlify CLI
-netlify deploy --prod
-```
-
-### Cualquier hosting estático
+Para cualquier otro hosting estático:
 
 ```bash
 pnpm build
@@ -219,5 +208,6 @@ pnpm build
 - **Feature-based folders** (`features/quote/{Home,Plans,Summary}`): cada paso del wizard vive aislado con sus componentes locales.
 - **Layouts con `Outlet`** + Stepper que lee `useLocation()`: la navegación maneja el stepper sola, las páginas no se enteran.
 - **Estado controlado + `useActionState`** en el Home: lo mejor de ambos mundos — validación live para gatear el botón y manejo asíncrono limpio para fetch + navegación.
-- **Persistencia versionada** (`rimac:quote:v1`): permite romper compat sin afectar usuarios cambiando el sufijo.
-- **Asset bundleado** en lugar de URLs del MCP de Figma (caducan en 7 días).
+- **Persistencia versionada con validación de schema** (`rimac:quote:v1`): permite romper compat cambiando el sufijo; la rehidratación valida tipos antes de aceptar el estado (defensa contra `localStorage` manipulado).
+- **Code splitting por ruta** con `React.lazy` + `Suspense` dentro de cada layout — cada paso del wizard llega como chunk independiente para no inflar el bundle inicial. El header/footer no parpadean porque el `Suspense` envuelve solo el `<Outlet />`.
+- **Assets locales** en `/public` (logo, íconos del TargetSelector y PlanCard) — evita depender de URLs del MCP de Figma que caducan en 7 días.

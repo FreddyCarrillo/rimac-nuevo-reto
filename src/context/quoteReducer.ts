@@ -12,8 +12,8 @@ export type QuoteAction =
   | { type: 'SET_FORM'; form: QuoteForm }
   | { type: 'SET_USER'; user: ApiUser }
   | { type: 'SET_TARGET'; target: QuoteTarget }
+  | { type: 'CLEAR_TARGET' }
   | { type: 'SELECT_PLAN'; plan: ApiPlan }
-  | { type: 'HYDRATE'; state: Quote }
   | { type: 'RESET' };
 
 /**
@@ -39,13 +39,15 @@ export function quoteReducer(state: Quote, action: QuoteAction): Quote {
       return { ...state, target: action.target, selectedPlan };
     }
 
+    case 'CLEAR_TARGET': {
+      if (state.target === null && state.selectedPlan === null) return state;
+      return { ...state, target: null, selectedPlan: null };
+    }
+
     case 'SELECT_PLAN': {
       if (!state.target) return state;
       return { ...state, selectedPlan: buildSelectedPlan(action.plan, state.target) };
     }
-
-    case 'HYDRATE':
-      return action.state;
 
     case 'RESET':
       return INITIAL_QUOTE;

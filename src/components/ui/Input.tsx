@@ -14,7 +14,6 @@ export function Input({
   hint,
   id,
   className,
-  required,
   ref,
   ...props
 }: InputProps) {
@@ -30,7 +29,6 @@ export function Input({
           className="font-sans text-[14px] leading-4 font-semibold tracking-[0.2px] text-ink"
         >
           {label}
-          {required && <span className="ml-0.5 text-rimac-red">*</span>}
         </label>
       )}
       <input

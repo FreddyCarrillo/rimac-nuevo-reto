@@ -13,7 +13,7 @@ export function SubmitButton({ disabled }: { disabled: boolean }) {
       type="submit"
       variant="dark"
       size="lg"
-      fullWidth
+      className="w-full lg:w-auto lg:self-start"
       disabled={disabled || pending}
       aria-busy={pending}
     >
