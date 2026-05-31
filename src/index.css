@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'BR Sonoma', 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Lato', system-ui, sans-serif;
+
+  /* Rimac palette extracted from Figma */
+  --color-rimac-red: #ff1c44;
+  --color-rimac-red-hover: #d6193a;
+  --color-rimac-blue: #4f4fff;
+
+  --color-ink: #03050f;
+  --color-ink-soft: #0a051e;
+
+  --color-n700: #141938;
+  --color-n600: #7981b2;
+  --color-n500: #a9afd9;
+  --color-n400: #d7dbf5;
+  --color-n300: #c5cbe0;
+  --color-n200: #edeffc;
+  --color-n100: #fafbff;
+  --color-n50: #f8f9ff;
+
+  --color-success: #389e0d;
+  --color-promo: #7df0ba;
+  --color-border-strong: #5e6488;
+
+  --shadow-card: 0 1px 32px 0 rgba(174, 172, 243, 0.35);
+  --shadow-card-sm: 0 1px 16px 0 rgba(174, 172, 243, 0.35);
+
+  --radius-card: 24px;
+  --radius-pill: 32px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-n50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero gradient promo tag */
+.bg-tag-promo {
+  background-image: linear-gradient(63.43deg, #00f4e2 0%, #00ff7f 100%);
+}
