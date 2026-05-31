@@ -1,23 +1,54 @@
 import { Routes, Route, Navigate } from 'react-router';
+import { LandingLayout } from '@/routes/LandingLayout';
+import { WizardLayout } from '@/routes/WizardLayout';
+import { Button } from '@/components/ui/Button';
+import { BackButton } from '@/components/BackButton';
 
 export function App() {
   return (
     <Routes>
-      <Route path="/" element={<Placeholder name="Home" />} />
-      <Route path="/planes" element={<Placeholder name="Planes" />} />
-      <Route path="/resumen" element={<Placeholder name="Resumen" />} />
+      <Route element={<LandingLayout />}>
+        <Route path="/" element={<HomePlaceholder />} />
+      </Route>
+      <Route element={<WizardLayout />}>
+        <Route path="/planes" element={<PlanesPlaceholder />} />
+        <Route path="/resumen" element={<ResumenPlaceholder />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
 
-function Placeholder({ name }: { name: string }) {
+function HomePlaceholder() {
   return (
-    <main className="grid min-h-screen place-items-center bg-n50 p-6 text-n700">
-      <div className="text-center">
-        <h1 className="font-display text-3xl font-bold">Rimac · Cotizador</h1>
-        <p className="mt-2 text-n600">Bloque 0 OK — ruta: {name}</p>
+    <section className="mx-auto max-w-[1360px] px-6 py-16">
+      <h1 className="font-display text-n700 text-4xl font-bold">Home (placeholder)</h1>
+      <p className="text-n600 mt-2">Bloque 2 — design system listo.</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button variant="dark" size="lg">
+          Cotiza aquí
+        </Button>
+        <Button variant="red">Seleccionar Plan</Button>
+        <Button variant="ghost">Ghost</Button>
       </div>
-    </main>
+    </section>
+  );
+}
+
+function PlanesPlaceholder() {
+  return (
+    <section className="mx-auto max-w-[1360px] px-6 py-12">
+      <BackButton />
+      <h1 className="font-display text-n700 mt-6 text-3xl font-bold">Planes (placeholder)</h1>
+    </section>
+  );
+}
+
+function ResumenPlaceholder() {
+  return (
+    <section className="mx-auto max-w-[1360px] px-6 py-12">
+      <BackButton />
+      <h1 className="font-display text-n700 mt-6 text-3xl font-bold">Resumen (placeholder)</h1>
+    </section>
   );
 }
