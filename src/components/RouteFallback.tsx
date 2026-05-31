@@ -1,8 +1,3 @@
-/**
- * Fallback que pintamos mientras llega el chunk de una ruta lazy.
- * Mínimo deliberado: el bundle inicial es chico (~80 KB gzip) y la red local
- * resuelve en pocos ms, así que un spinner aparatoso parpadea peor que un texto.
- */
 export function RouteFallback() {
   return (
     <div

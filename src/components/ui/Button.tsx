@@ -18,9 +18,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  // md → rounded-[32px] (botones de card "Seleccionar Plan")
   md: 'px-8 py-[14px] text-[18px] leading-5 rounded-[32px]',
-  // lg → rounded-[40px] (CTA "Cotiza aquí" del Home)
   lg: 'px-10 py-5 text-[20px] leading-6 rounded-[40px]',
 };
 

@@ -8,7 +8,6 @@ export function SummaryPage() {
   const navigate = useNavigate();
   const { state } = useQuote();
 
-  // El guard de la ruta garantiza estos campos, pero mantenemos defensa para narrow de TS.
   if (!state.user || !state.form || !state.selectedPlan) return null;
 
   const fullName = `${state.user.name} ${state.user.lastName}`.trim();

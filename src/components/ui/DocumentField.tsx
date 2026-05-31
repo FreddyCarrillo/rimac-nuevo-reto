@@ -22,10 +22,6 @@ interface DocumentFieldProps {
   maxLength?: number;
 }
 
-/**
- * Campo compuesto del Home: selector de tipo de documento pegado al input,
- * tal como aparece en el Figma (bordes compartidos, esquinas redondeadas en los extremos).
- */
 export function DocumentField({
   label,
   type,

@@ -7,18 +7,6 @@ import {
   ShieldCheckIcon,
 } from '@/components/icons/Icon';
 
-/**
- * El API devuelve cada bullet como string plano, pero el Figma muestra una
- * porción específica en negrita (no siempre al inicio — "Atención médica en
- * más de 200 clínicas del país" pone en negrita el final, no el principio).
- *
- * Como no hay markup en la respuesta, mantenemos un mapa explícito de
- * `descripción → substring a negrita` para las descripciones conocidas del API.
- * Si una descripción no está mapeada, se renderiza plana — fallback seguro.
- *
- * Si la API algún día devuelve `{ text, bold?: string[] }` o markdown, esta
- * función se simplifica a un parser y se borra el mapa.
- */
 const BOLD_BY_DESCRIPTION: Record<string, string> = {
   'Médico general a domicilio por S/20 y medicinas cubiertas al 100%.':
     'Médico general a domicilio',
@@ -38,10 +26,6 @@ const BOLD_BY_DESCRIPTION: Record<string, string> = {
   'Beneficios exclusivos en alimentos nutricionales y complementos.': 'Beneficios exclusivos',
 };
 
-/**
- * Devuelve la descripción con la porción mapeada envuelta en `<strong>`.
- * Si no hay mapping → string plano sin envoltorios.
- */
 export function formatPlanDescription(description: string): ReactNode {
   const trimmed = description.trim();
   const boldPart = BOLD_BY_DESCRIPTION[trimmed];
@@ -62,10 +46,6 @@ export function formatPlanDescription(description: string): ReactNode {
   );
 }
 
-/**
- * Devuelve el icono ilustrativo del bullet (solo se usa en mobile, sustituye
- * al punto nativo del list-disc). Match por palabras clave en la descripción.
- */
 export function getDescriptionIcon(description: string): ReactNode {
   const lower = description.toLowerCase();
   if (lower.includes('videoconsulta') || lower.includes('orientación') || lower.includes('videos')) {
@@ -90,6 +70,5 @@ export function getDescriptionIcon(description: string): ReactNode {
   ) {
     return <DoctorIcon />;
   }
-  // Fallback: "Incluye todos los beneficios...", "Descuentos en gimnasio...", etc.
   return <ShieldCheckIcon />;
 }

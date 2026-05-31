@@ -54,12 +54,10 @@ describe('quoteReducer', () => {
   });
 
   it('SET_TARGET recomputa el finalPrice del plan ya seleccionado', () => {
-    // Empieza self con plan elegido
     let state: Quote = quoteReducer(INITIAL_QUOTE, { type: 'SET_TARGET', target: 'self' });
     state = quoteReducer(state, { type: 'SELECT_PLAN', plan: PLAN });
     expect(state.selectedPlan?.finalPrice).toBe(39);
 
-    // Cambia a other → mismo plan, precio actualizado
     state = quoteReducer(state, { type: 'SET_TARGET', target: 'other' });
     expect(state.selectedPlan?.finalPrice).toBe(37.05);
     expect(state.selectedPlan?.hasDiscount).toBe(true);

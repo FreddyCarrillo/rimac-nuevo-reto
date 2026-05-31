@@ -16,13 +16,6 @@ export type QuoteAction =
   | { type: 'SELECT_PLAN'; plan: ApiPlan }
   | { type: 'RESET' };
 
-/**
- * Reducer puro del cotizador.
- *
- * Invariantes:
- * - selectedPlan SIEMPRE refleja el target actual: si cambia target, recalculamos finalPrice.
- * - SELECT_PLAN requiere que ya exista target (si no, es no-op defensivo).
- */
 export function quoteReducer(state: Quote, action: QuoteAction): Quote {
   switch (action.type) {
     case 'SET_FORM':

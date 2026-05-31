@@ -4,10 +4,6 @@ interface HeroIllustrationProps {
   variant: 'desktop' | 'mobile';
 }
 
-/**
- * Foto del hero, recortada en burbuja redondeada como en el Figma.
- * En desktop ocupa una columna completa; en mobile va al costado del headline.
- */
 export function HeroIllustration({ variant }: HeroIllustrationProps) {
   return (
     <div

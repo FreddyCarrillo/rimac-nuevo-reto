@@ -21,7 +21,6 @@ describe('<PlanCard />', () => {
     expect(screen.getByText('Plan en Casa')).toBeInTheDocument();
     expect(screen.getByText('Médico general a domicilio por S/20.')).toBeInTheDocument();
     expect(screen.getByText('$39 al mes')).toBeInTheDocument();
-    // No hay precio tachado
     expect(screen.queryByText(/antes/)).not.toBeInTheDocument();
   });
 

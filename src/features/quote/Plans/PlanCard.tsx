@@ -13,12 +13,6 @@ interface PlanCardProps {
   onSelect: (plan: ApiPlan) => void;
 }
 
-/**
- * Tarjeta de un plan dentro del listado:
- * - Si target = 'other' aplica 5% de descuento (precio original tachado + precio final).
- * - Si target = 'self' muestra solo el precio original.
- * - Etiqueta "Plan recomendado" verde opcional.
- */
 export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCardProps) {
   const { finalPrice, hasDiscount } = applyDiscount(plan.price, target);
 
@@ -26,8 +20,6 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
     <Card
       shadow="md"
       className={cn(
-        // Altura fija como en el Figma para que las 3 tarjetas queden alineadas
-        // sin importar la longitud de los bullets.
         'flex h-[687px] w-[288px] shrink-0 flex-col gap-6 px-8 pb-12',
         recommended ? 'pt-10' : 'pt-[68px]',
       )}
@@ -71,11 +63,9 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
       <ul className="flex flex-1 flex-col gap-6 font-display text-[16px] leading-7 text-n700">
         {plan.description.map((line, idx) => (
           <li key={idx} className="flex items-start gap-3 lg:gap-2">
-            {/* Mobile: icono ilustrativo */}
             <span aria-hidden className="mt-1 shrink-0 text-n700 lg:hidden">
               {getDescriptionIcon(line)}
             </span>
-            {/* Desktop: punto pequeño (mantiene look de list-disc original) */}
             <span
               aria-hidden
               className="mt-[10px] hidden h-1.5 w-1.5 shrink-0 rounded-full bg-n700 lg:block"
@@ -99,6 +89,5 @@ export function PlanCard({ plan, target, recommended = false, onSelect }: PlanCa
 }
 
 function formatPrice(price: number): string {
-  // 37.05 → "37.05", 39 → "39", 94.5 → "94.5"
   return Number.isInteger(price) ? String(price) : price.toFixed(2).replace(/\.?0+$/, '');
 }

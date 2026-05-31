@@ -1,4 +1,3 @@
-/** Mínimo wrapper sobre fetch: maneja status no-2xx y JSON tipado. */
 export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   const res = await fetch(url, { signal, headers: { Accept: 'application/json' } });
   if (!res.ok) {

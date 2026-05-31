@@ -8,30 +8,17 @@ export interface Step {
 
 interface StepperProps {
   steps: ReadonlyArray<Step>;
-  /** Índice (0-based) del paso actual. */
   current: number;
-  /** Callback opcional para la flecha de retroceso del variant mobile. */
   onBack?: () => void;
-  /** Si es false oculta el variant mobile (útil para vistas que no llevan barra mobile). */
   showOnMobile?: boolean;
 }
 
-/**
- * Stepper responsivo:
- * - Mobile: flecha de retroceso + "Paso N de M" + barra de progreso lineal (bg transparente).
- * - Desktop (lg+): círculos numerados con label, separados por conector punteado
- *   sobre fondo #edeffc (bg-n200) como en el Figma.
- *
- * El callback `onBack` solo se renderiza en el variant mobile (el desktop
- * deja que la página renderice su propio BackButton).
- */
 export function Stepper({ steps, current, onBack, showOnMobile = true }: StepperProps) {
   const total = steps.length;
   const progress = Math.min(100, Math.max(0, ((current + 1) / total) * 100));
 
   return (
     <nav aria-label="Progreso de cotización" className="w-full lg:bg-n200">
-      {/* Mobile: barra + "Paso N de M" + flecha */}
       {showOnMobile && (
       <div className="flex items-center gap-3 px-6 py-3 lg:hidden">
         {onBack && (
@@ -56,7 +43,6 @@ export function Stepper({ steps, current, onBack, showOnMobile = true }: Stepper
       </div>
       )}
 
-      {/* Desktop: círculos + label */}
       <ol className="mx-auto hidden max-w-[1360px] items-center justify-center gap-4 px-4 py-4 lg:flex">
         {steps.map((step, idx) => {
           const isActive = idx === current;

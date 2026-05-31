@@ -1,12 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Manrope sustituye a BR Sonoma (propietaria de Rimac, no pública).
-     Es geométrica y comparte proporciones con BR Sonoma. */
   --font-sans: 'Manrope', 'BR Sonoma', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Lato', system-ui, sans-serif;
 
-  /* Rimac palette extracted from Figma */
   --color-rimac-red: #ff1c44;
   --color-rimac-red-hover: #d6193a;
   --color-rimac-blue: #4f4fff;
@@ -49,12 +46,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hero gradient promo tag */
 .bg-tag-promo {
   background-image: linear-gradient(63.43deg, #00f4e2 0%, #00ff7f 100%);
 }
 
-/* Oculta el scrollbar del carousel mobile preservando la funcionalidad de scroll. */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

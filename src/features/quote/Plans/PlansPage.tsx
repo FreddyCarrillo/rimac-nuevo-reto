@@ -12,10 +12,6 @@ export function PlansPage() {
   const navigate = useNavigate();
   const { state, actions } = useQuote();
 
-  // Cada vez que entras a /planes, limpiamos target y selectedPlan.
-  // Esto evita que una selección previa (persistida en localStorage) quede
-  // pre-seleccionada al volver a la vista, ya sea por refresh, navegación
-  // directa por URL o BackButton desde /resumen.
   useEffect(() => {
     actions.clearTarget();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -32,7 +28,7 @@ export function PlansPage() {
 
   const { plans, loading, error } = usePlans(userAge);
 
-  if (!state.user) return null; // guard externo redirige; defensa
+  if (!state.user) return null;
 
   const handleTargetChange = (target: QuoteTarget) => {
     actions.setTarget(target);

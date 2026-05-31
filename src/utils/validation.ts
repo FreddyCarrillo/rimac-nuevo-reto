@@ -2,12 +2,6 @@ import type { QuoteForm } from '@/types/quote';
 
 export type FormErrors = Partial<Record<keyof QuoteForm, string>>;
 
-/**
- * Reglas del Home:
- * - documentNumber: requerido y solo dígitos (DNI = 8 dígitos, CE = 9). Valida longitud por tipo.
- * - phone: requerido, 9 dígitos peruanos comenzando en 9.
- * - acceptedPrivacy y acceptedCommercial: ambos obligatorios.
- */
 export function validateQuoteForm(form: QuoteForm): FormErrors {
   const errors: FormErrors = {};
 

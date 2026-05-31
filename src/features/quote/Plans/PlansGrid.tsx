@@ -23,7 +23,6 @@ export function PlansGrid({ plans, target, onSelect }: PlansGridProps) {
 
   return (
     <>
-      {/* Mobile: carousel con prev/next y contador N/M */}
       <div className="lg:hidden">
         <PlansCarousel
           plans={plans}
@@ -33,7 +32,6 @@ export function PlansGrid({ plans, target, onSelect }: PlansGridProps) {
         />
       </div>
 
-      {/* Desktop: grid de 3 tarjetas */}
       <ul className="hidden flex-wrap justify-center gap-8 lg:flex">
         {plans.map((plan) => (
           <li key={plan.name} className="flex">
@@ -57,14 +55,6 @@ interface PlansCarouselProps {
   onSelect: (plan: ApiPlan) => void;
 }
 
-/**
- * Carousel mobile: tarjeta centrada con peek de la siguiente, navegable por
- * swipe nativo (scroll-snap) o por los botones prev/next del pie.
- *
- * El estado `index` es derivado del scroll: el handler busca la tarjeta cuyo
- * centro está más cerca del centro del viewport. Esto mantiene la sincronía
- * entre swipe manual y botones sin necesidad de IntersectionObserver.
- */
 function PlansCarousel({ plans, target, recommendedName, onSelect }: PlansCarouselProps) {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
@@ -74,7 +64,6 @@ function PlansCarousel({ plans, target, recommendedName, onSelect }: PlansCarous
     if (!scroller) return;
     const card = scroller.children[i] as HTMLElement | undefined;
     if (!card) return;
-    // Centramos la tarjeta destino dentro del viewport del scroller.
     const offset = card.offsetLeft - (scroller.clientWidth - card.clientWidth) / 2;
     scroller.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
     setIndex(i);

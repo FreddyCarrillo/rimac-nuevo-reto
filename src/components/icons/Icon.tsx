@@ -1,10 +1,5 @@
 import type { SVGProps } from 'react';
 
-/**
- * Set mínimo de iconos inline (no dependemos de URLs externas del MCP de Figma,
- * que caducan en 7 días y romperían el build desplegado).
- */
-
 type IconProps = SVGProps<SVGSVGElement>;
 
 const base = {
@@ -65,8 +60,6 @@ export function FamilyIcon(props: IconProps) {
     </svg>
   );
 }
-
-// — Iconos pequeños para los bullets del PlanCard mobile —
 
 export function DoctorIcon(props: IconProps) {
   return (

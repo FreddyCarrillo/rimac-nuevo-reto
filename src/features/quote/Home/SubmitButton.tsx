@@ -1,11 +1,6 @@
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/Button';
 
-/**
- * Botón de submit del Home. Lee `pending` desde useFormStatus para mostrar
- * estado "Cotizando..." automáticamente mientras la action de useActionState corre.
- * Debe vivir dentro de un <form> que llame a useFormStatus() (es decir, este form).
- */
 export function SubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
   return (

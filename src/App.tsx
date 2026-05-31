@@ -4,10 +4,6 @@ import { LandingLayout } from '@/routes/LandingLayout';
 import { WizardLayout } from '@/routes/WizardLayout';
 import { RequireQuoteStart } from '@/routes/RequireQuoteStart';
 
-// Code-splitting por ruta: cada paso del wizard llega como chunk independiente.
-// Esto baja el tiempo de carga inicial del Home (no descarga PlansPage ni SummaryPage
-// hasta que el usuario navega). El <Suspense> vive dentro de cada layout para que
-// el header/footer no parpadeen mientras llega el chunk.
 const HomePage = lazy(() =>
   import('@/features/quote/Home/HomePage').then((m) => ({ default: m.HomePage })),
 );

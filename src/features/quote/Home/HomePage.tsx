@@ -1,4 +1,4 @@
-import { useActionState, useState, type FormEvent } from 'react';
+import { useActionState, useState, type SyntheticEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { Input } from '@/components/ui/Input';
 import { Checkbox } from '@/components/ui/Checkbox';
@@ -54,8 +54,7 @@ export function HomePage() {
   const onBlur = (field: keyof QuoteForm) =>
     setTouched((prev) => ({ ...prev, [field]: true }));
 
-  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
-    // Si el usuario hace submit con campos sin tocar, marcamos todo para revelar errores.
+  const handleFormSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     if (!isValid) {
       event.preventDefault();
       setTouched({
@@ -70,7 +69,6 @@ export function HomePage() {
   return (
     <section className="mx-auto w-full max-w-[1360px] px-6 pb-16 sm:px-12 sm:pt-12 lg:px-[120px] lg:pt-8 lg:pb-20">
       <div className="grid items-start gap-10 lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-[128px]">
-        {/* Hero image: layout cambia entre mobile (al costado del headline) y desktop (columna izq.) */}
         <div className="hidden lg:block">
           <HeroIllustration variant="desktop" />
         </div>

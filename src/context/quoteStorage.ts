@@ -1,10 +1,6 @@
 import type { ApiPlan, ApiUser, Quote, QuoteForm, SelectedPlan } from '@/types/quote';
 import { INITIAL_QUOTE } from './quoteReducer';
 
-/**
- * Versionamos la clave para poder romper compatibilidad sin afectar usuarios:
- * basta con cambiar el sufijo y los estados viejos se ignoran.
- */
 export const STORAGE_KEY = 'rimac:quote:v1';
 
 export function loadQuote(): Quote {
@@ -13,8 +9,6 @@ export function loadQuote(): Quote {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return INITIAL_QUOTE;
     const parsed: unknown = JSON.parse(raw);
-    // localStorage es input no confiable: el usuario puede editarlo a mano,
-    // o un v0 del schema puede colarse. Validamos antes de aceptar.
     if (!isQuote(parsed)) return INITIAL_QUOTE;
     return parsed;
   } catch {
@@ -27,7 +21,7 @@ export function saveQuote(state: Quote): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Storage quota / disabled / privacy mode: degradamos silenciosamente.
+    /* empty */
   }
 }
 
@@ -36,11 +30,9 @@ export function clearQuote(): void {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
-    // ignore
+    /* empty */
   }
 }
-
-// — Guards de schema —
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

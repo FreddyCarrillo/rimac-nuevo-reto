@@ -6,11 +6,6 @@ export interface AsyncState<T> {
   loading: boolean;
 }
 
-/**
- * Hook genérico para cargar una promesa con cancelación vía AbortController.
- * `fn` recibe un signal y debe propagarlo a fetch para abortar si el componente
- * se desmonta o cambian las deps.
- */
 export function useAsync<T>(
   fn: (signal: AbortSignal) => Promise<T>,
   deps: ReadonlyArray<unknown>,
@@ -24,8 +19,6 @@ export function useAsync<T>(
   useEffect(() => {
     const controller = new AbortController();
 
-    // Reset a estado "cargando" al ejecutar el efecto (cambio de deps / primer render).
-    // Este patrón es genuinamente asíncrono: no hay forma de derivar `loading` de props.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState({ data: null, error: null, loading: true });
 

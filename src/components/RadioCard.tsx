@@ -11,11 +11,6 @@ interface RadioCardProps {
   icon: ReactNode;
 }
 
-/**
- * Tarjeta seleccionable estilo "Para mí" / "Para alguien más".
- * Cuando está seleccionada: borde oscuro 3px y check verde en la esquina sup. der.
- * Cuando no: sombra suave y radio "vacío".
- */
 export function RadioCard({
   name,
   value,

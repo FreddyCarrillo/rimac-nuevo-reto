@@ -9,13 +9,6 @@ interface UsePlansResult {
   error: Error | null;
 }
 
-/**
- * Carga el catálogo de planes y los filtra por la edad del usuario.
- *
- * Regla del reto: `plan.age` es la edad MÁXIMA permitida para contratar el plan.
- * Mostramos solo los planes para los que el usuario aún califica:
- *   userAge <= plan.age
- */
 export function usePlans(userAge: number | null): UsePlansResult {
   const { data, loading, error } = useAsync(
     (signal) => fetchPlans(signal),
