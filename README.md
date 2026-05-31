@@ -6,7 +6,8 @@ acepta las políticas, elige si la cotización es para él o para alguien más
 y obtiene un resumen final. El estado del flujo persiste en `localStorage` y
 sobrevive a un refresh en cualquier paso.
 
-> Live demo: _agrega aquí la URL de tu deploy_
+> **Live demo:** https://rimac-nuevo-reto.vercel.app/
+> **Repo:** https://github.com/FreddyCarrillo/rimac-nuevo-reto
 
 ---
 
@@ -47,7 +48,7 @@ corepack prepare pnpm@11.1.1 --activate
 
 ```bash
 # clonar e instalar
-git clone <repo-url>
+git clone https://github.com/FreddyCarrillo/rimac-nuevo-reto.git
 cd rimac-nuevo-reto
 pnpm install
 
